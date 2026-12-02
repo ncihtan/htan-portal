@@ -482,7 +482,7 @@ const SynapseInstructions: React.FunctionComponent<{ files: Entity[] }> = (
             <p>
                 You can use the{' '}
                 <a
-                    href="https://docs.synapse.org/synapse-docs/client-configuration"
+                    href="https://docs.synapse.org/synapse-docs/installing-synapse-api-clients"
                     target="_blank"
                 >
                     Synapse CLI
@@ -495,13 +495,16 @@ const SynapseInstructions: React.FunctionComponent<{ files: Entity[] }> = (
             <p>
                 You'll need to{' '}
                 <a
-                    href="https://www.synapse.org/#!RegisterAccount:0"
+                    href="https://www.synapse.org/RegisterAccount:0"
                     target="_blank"
                 >
                     register
                 </a>{' '}
                 for a Synapse account to be able to use the{' '}
-                <a href="https://docs.synapse.org/synapse-docs/client-configuration">
+                <a
+                    href="https://docs.synapse.org/synapse-docs/installing-synapse-api-clients"
+                    target="_blank"
+                >
                     client
                 </a>
                 . More information can be found in the{' '}
