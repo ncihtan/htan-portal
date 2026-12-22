@@ -54,7 +54,7 @@ yarn run updateData
 First, you need to create admin and read-only users on your clickhouse DB server.
 
 ```sql
--- create a new user with read-only access to htan_*.*
+-- create a new user with read-only access to htan_*.* (Phase 1) and htan2_*.* (Phase 2)
 DROP USER IF EXISTS 'htanwebuser';
 CREATE USER 'htanwebuser' IDENTIFIED BY 'YOUR_READ_ONLY_PASSWORD_HERE'
 SETTINGS
@@ -63,13 +63,15 @@ SETTINGS
     max_memory_usage = 4000000000 CONST;
 
 GRANT SELECT ON htan_*.* TO 'htanwebuser';
+GRANT SELECT ON htan2_*.* TO 'htanwebuser';
 SHOW GRANTS FOR 'htanwebuser';
 
--- create an admin user with write access to htan_*.* only
+-- create an admin user with write access to htan_*.* and htan2_*.* only
 DROP USER IF EXISTS 'htan_admin';
 CREATE USER 'htan_admin' IDENTIFIED BY 'YOUR_FAVORITE_PASSWORD_HERE';
 
 GRANT CREATE DATABASE, SELECT, INSERT, ALTER, CREATE TABLE, DROP TABLE, CREATE VIEW, CREATE DICTIONARY ON htan_*.* TO 'htan_admin';
+GRANT CREATE DATABASE, SELECT, INSERT, ALTER, CREATE TABLE, DROP TABLE, CREATE VIEW, CREATE DICTIONARY ON htan2_*.* TO 'htan_admin';
 
 SHOW GRANTS FOR 'htan_admin';
 ```
