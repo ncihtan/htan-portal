@@ -55,8 +55,12 @@ First, you need to create admin and read-only users on your clickhouse DB server
 
 ```sql
 -- create a new user with read-only access to htan_*.*
-DROP USER IF EXISTS 'htanwebuser'
-CREATE USER 'htanwebuser' IDENTIFIED BY 'YOUR_READ_ONLY_PASSWORD_HERE';
+DROP USER IF EXISTS 'htanwebuser';
+CREATE USER 'htanwebuser' IDENTIFIED BY 'YOUR_READ_ONLY_PASSWORD_HERE'
+SETTINGS
+    readonly = 2,
+    max_execution_time = 120 CONST,
+    max_memory_usage = 4000000000 CONST;
 
 GRANT SELECT ON htan_*.* TO 'htanwebuser';
 SHOW GRANTS FOR 'htanwebuser';
@@ -68,6 +72,26 @@ CREATE USER 'htan_admin' IDENTIFIED BY 'YOUR_FAVORITE_PASSWORD_HERE';
 GRANT CREATE DATABASE, SELECT, INSERT, ALTER, CREATE TABLE, DROP TABLE, CREATE VIEW, CREATE DICTIONARY ON htan_*.* TO 'htan_admin';
 
 SHOW GRANTS FOR 'htan_admin';
+```
+
+The `SETTINGS` for `htanwebuser` limit each query to 120 seconds and about 4 GB
+of memory, because the password for this user is visible to anyone who can
+access the deployed site (see
+[Configure ClickHouse credentials for the portal](#configure-clickhouse-credentials-for-the-portal)).
+
+- Use `readonly = 2`, not `readonly = 1`. The portal sends the
+  `enable_http_compression` setting with every query, and ClickHouse rejects
+  such queries when `readonly = 1`.
+- `CONST` is required because `readonly = 2` otherwise allows a query to
+  override these limits.
+
+To apply the same settings to an existing user:
+
+```sql
+ALTER USER 'htanwebuser' SETTINGS
+    readonly = 2,
+    max_execution_time = 120 CONST,
+    max_memory_usage = 4000000000 CONST;
 ```
 
 Then you can import data by running the node script
