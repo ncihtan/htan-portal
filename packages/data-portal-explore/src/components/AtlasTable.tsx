@@ -341,7 +341,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                         ?.replace(' - ', ' ');
                 },
                 grow: 0.6,
-                minWidth: '50',
+                minWidth: '100px',
                 wrap: true,
                 sortable: true,
             },
@@ -513,7 +513,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.5,
                 right: true,
-                minWidth: '50',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => (
                     <ViewerCount
                         atlas={atlas}
@@ -541,7 +541,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.1,
                 right: true,
-                minWidth: '5',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => (
                     <ViewerCount
                         atlas={atlas}
@@ -573,7 +573,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.1,
                 right: true,
-                minWidth: '10',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => (
                     <ViewerCount
                         atlas={atlas}
@@ -607,7 +607,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.1,
                 right: true,
-                minWidth: '10',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => (
                     <ViewerCount
                         atlas={atlas}
@@ -635,7 +635,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.1,
                 right: true,
-                minWidth: '10',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => (
                     <ViewerCount
                         atlas={atlas}
@@ -671,7 +671,7 @@ export class AtlasTable extends React.Component<IAtlasTableProps> {
                 selector: 'htan_id', // dummy selector - you need to put something or else nothing will render
                 grow: 0.1,
                 right: true,
-                minWidth: '10',
+                minWidth: '60px',
                 cell: (atlas: AtlasTableData) => {
                     const collections =
                         CELL_EXPLORER_COLLECTIONS[atlas.htan_name] || [];
