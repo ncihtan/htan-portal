@@ -62,7 +62,7 @@
     "mobx": "6",
     "mobx-react": "^9.2.0",
     "mobx-utils": "^5.6.2",
-    "mobxpromise": "https://github.com/cBioPortal/MobxPromise",
+    "mobxpromise": "file:./vendor/mobxpromise-2.0.1.tgz",
     "next": "13.5.8",
     "next-mdx-remote": "^3.0.8",
     "node-fetch": "^2.6.0",
